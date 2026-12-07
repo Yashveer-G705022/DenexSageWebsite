@@ -22,7 +22,7 @@ const NotFoundPage = lazyPage(() => import('@/pages/NotFoundPage'), 'NotFoundPag
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <ScrollManager />
       <Routes>
         <Route element={<Layout />}>

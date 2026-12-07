@@ -75,8 +75,11 @@ function staticRoutes(siteUrl: string): Plugin {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const siteUrl = (env.VITE_SITE_URL ?? '').replace(/\/$/, '')
+  // Hosting under a sub-path (e.g. GitHub Pages project site): VITE_BASE_PATH=/RepoName/
+  const basePath = (env.VITE_BASE_PATH ?? '').replace(/^\/+|\/+$/g, '')
 
   return {
+    base: basePath ? `/${basePath}/` : '/',
     plugins: [react(), tailwindcss(), staticRoutes(siteUrl)],
     resolve: {
       alias: {

@@ -16,7 +16,6 @@ export const experience = {
   },
   /** Names are listed as provided in Content.txt. */
   conferences: [
-    { name: 'MIT MUN, Pune', note: '' },
     { name: 'Narmada MUN, Pune', note: '' },
     { name: 'Indrayani MUN, Pune', note: 'Associated with Ness Wadia College of Commerce' },
     {

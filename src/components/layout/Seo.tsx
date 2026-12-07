@@ -30,7 +30,7 @@ interface SeoProps {
 /** Keeps the document title and meta tags in sync with the current page. */
 export function Seo({ meta, noIndex = false }: SeoProps) {
   useEffect(() => {
-    const origin = siteConfig.siteUrl || window.location.origin
+    const origin = siteConfig.siteUrl || `${window.location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`
     const url = `${origin}${meta.path}`
 
     document.title = meta.title
