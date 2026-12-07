@@ -34,9 +34,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # With a custom domain, use VITE_BASE_PATH: / and VITE_SITE_URL: https://your-domain
-          VITE_BASE_PATH: /DenexSageWebsite/
-          VITE_SITE_URL: https://yashveer-g705022.github.io/DenexSageWebsite
+          # Served from the custom domain root, so no sub-path.
+          VITE_BASE_PATH: /
+          VITE_SITE_URL: https://www.denexsage.in
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Upload artifact
