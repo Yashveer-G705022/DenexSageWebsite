@@ -1,9 +1,9 @@
 import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ArchLines } from '@/components/ui/ArchLines'
+import { ContactValue } from '@/components/ui/ContactValue'
 import { Container } from '@/components/ui/Container'
 import { Logo } from '@/components/ui/Logo'
-import { ContactValue, SocialLinks } from '@/components/ui/SocialLinks'
 import { footerProgrammeLinks, footerQuickLinks } from '@/data/navigation'
 import { siteConfig } from '@/data/site'
 
@@ -17,21 +17,17 @@ export function Footer() {
 
       <Container className="relative">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-4">
             <Link to="/" className="inline-block rounded-xl">
-              <Logo tone="light" />
+              <Logo tone="light" className="h-14" />
             </Link>
             <p className="mt-7 font-display text-xl font-semibold text-white">{siteConfig.tagline}</p>
             <p className="mt-4 max-w-md text-[0.95rem] leading-relaxed text-navy-300">
               {siteConfig.description}
             </p>
-            <div className="mt-8">
-              <p className="eyebrow mb-4 text-gold-300">Follow Us</p>
-              <SocialLinks />
-            </div>
           </div>
 
-          <nav aria-label="Footer quick links" className="lg:col-span-2 lg:col-start-7">
+          <nav aria-label="Footer quick links" className="lg:col-span-2 lg:col-start-6">
             <h2 className="eyebrow mb-5 text-gold-300">Quick Links</h2>
             <ul>
               {footerQuickLinks.map((link) => (
@@ -57,7 +53,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h2 className="eyebrow mb-5 text-gold-300">Contact</h2>
             <ul className="space-y-4 text-[0.95rem]">
               <li className="flex items-start gap-3">

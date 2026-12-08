@@ -8,7 +8,7 @@ import { RelatedProgrammes } from '@/components/sections/RelatedProgrammes'
 import { Container } from '@/components/ui/Container'
 import { IconBadge } from '@/components/ui/IconBadge'
 import { GhostNumber } from '@/components/ui/GhostNumber'
-import { LogoMark } from '@/components/ui/Logo'
+import { Logo } from '@/components/ui/Logo'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
@@ -154,14 +154,12 @@ export function GlobalLeadershipPage() {
                   className="absolute -inset-3 rotate-2 rounded-[2.25rem] bg-gold-400/15"
                 />
                 <div className="relative rounded-[2rem] bg-white p-7 shadow-lift sm:p-9">
-                  <div className="flex items-center gap-3.5 border-b border-navy-900/10 pb-5">
-                    <LogoMark className="h-11 w-11 shrink-0" />
-                    <div>
-                      <p className="font-display text-lg leading-tight font-bold text-navy-950">
-                        Student Development Report
-                      </p>
-                      <p className="text-sm text-body">Global Leadership Programme</p>
-                    </div>
+                  <div className="border-b border-navy-900/10 pb-5">
+                    <Logo tone="dark" decorative className="h-9" />
+                    <p className="mt-5 font-display text-lg leading-tight font-bold text-navy-950">
+                      Student Development Report
+                    </p>
+                    <p className="text-sm text-body">Global Leadership Programme</p>
                   </div>
 
                   <p className="eyebrow mt-6 text-gold-700">The report documents</p>

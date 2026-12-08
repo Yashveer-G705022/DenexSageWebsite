@@ -90,8 +90,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex h-20 shrink-0 items-center justify-between px-6">
-              <Link to="/">
-                <Logo tone="light" />
+              <Link to="/" className="rounded-xl">
+                <Logo tone="light" className="h-11" />
               </Link>
               <button
                 ref={closeButtonRef}

@@ -1,12 +1,3 @@
-export type SocialId = 'instagram' | 'linkedin' | 'youtube' | 'facebook'
-
-export interface SocialLink {
-  id: SocialId
-  label: string
-  /** Full profile URL. Empty string = not yet provided (shown as a placeholder). */
-  href: string
-}
-
 export interface SiteConfig {
   name: string
   shortName: string
@@ -15,7 +6,6 @@ export interface SiteConfig {
   description: string
   siteUrl: string
   contact: { email: string; phone: string; address: string }
-  social: SocialLink[]
 }
 
 export const siteConfig: SiteConfig = {
@@ -28,24 +18,9 @@ export const siteConfig: SiteConfig = {
   /** Set VITE_SITE_URL in .env for absolute canonical URLs. */
   siteUrl: (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, ''),
 
-  /**
-   * CONTACT DETAILS - TO BE UPDATED.
-   * Leave a value empty to show a "To be updated" placeholder on the site.
-   */
   contact: {
-    email: '',
-    phone: '',
-    address: '',
+    email: 'info@denexsage.in',
+    phone: '+91 9321049658',
+    address: '413-E, Vasant Wadi, Office No. 27, Kalbadevi, Marine Lines, Mumbai- 400002, Maharashtra, India',
   },
-
-  /**
-   * SOCIAL LINKS - TO BE UPDATED.
-   * Add the full profile URL (https://...) to turn a placeholder into a live link.
-   */
-  social: [
-    { id: 'instagram', label: 'Instagram', href: '' },
-    { id: 'linkedin', label: 'LinkedIn', href: '' },
-    { id: 'youtube', label: 'YouTube', href: '' },
-    { id: 'facebook', label: 'Facebook', href: '' },
-  ],
 }

@@ -47,7 +47,9 @@ export function Header() {
           )}
         >
           <Link to="/" className="shrink-0 rounded-xl">
-            <Logo tone={solid ? 'dark' : 'light'} />
+            {/* Both variants stay mounted so the swap on scroll never waits for an image to load. */}
+            <Logo tone="dark" className={cn('h-11 sm:h-12', !solid && 'hidden')} />
+            <Logo tone="light" className={cn('h-11 sm:h-12', solid && 'hidden')} />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 xl:flex">

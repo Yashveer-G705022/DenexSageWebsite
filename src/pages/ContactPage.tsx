@@ -1,13 +1,13 @@
-import { Mail, MapPin, Phone, Share2, type LucideIcon } from 'lucide-react'
+import { Mail, MapPin, Phone, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Seo } from '@/components/layout/Seo'
 import { PageHero } from '@/components/sections/PageHero'
+import { ContactValue } from '@/components/ui/ContactValue'
 import { Container } from '@/components/ui/Container'
 import { IconBadge } from '@/components/ui/IconBadge'
 import { Reveal } from '@/components/ui/Reveal'
 import { Section } from '@/components/ui/Section'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { ContactValue, SocialLinks } from '@/components/ui/SocialLinks'
 import { contactCopy } from '@/data/home'
 import { pageMeta } from '@/data/seo'
 import { siteConfig } from '@/data/site'
@@ -48,14 +48,8 @@ export function ContactPage() {
             <ContactCard icon={Phone} label="Phone" delay={0.06}>
               <ContactValue type="phone" value={siteConfig.contact.phone} />
             </ContactCard>
-            <ContactCard icon={MapPin} label="Address" delay={0.12}>
+            <ContactCard icon={MapPin} label="Address" delay={0.12} className="sm:col-span-2">
               <ContactValue type="address" value={siteConfig.contact.address} />
-            </ContactCard>
-            <ContactCard icon={Share2} label="Social Media" delay={0.18}>
-              <SocialLinks tone="light" className="mt-2" />
-              {siteConfig.social.every((social) => !social.href) && (
-                <span className="mt-3 block text-sm italic opacity-70">To be updated</span>
-              )}
             </ContactCard>
           </ul>
         </Container>
@@ -68,12 +62,13 @@ interface ContactCardProps {
   icon: LucideIcon
   label: string
   delay?: number
+  className?: string
   children: ReactNode
 }
 
-function ContactCard({ icon, label, delay = 0, children }: ContactCardProps) {
+function ContactCard({ icon, label, delay = 0, className, children }: ContactCardProps) {
   return (
-    <li>
+    <li className={className}>
       <Reveal delay={delay} className="h-full">
         <div className="flex h-full items-start gap-5 rounded-2xl bg-white p-6 shadow-card ring-1 ring-navy-900/5">
           <IconBadge icon={icon} tone="solid" size="md" />
